@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="640" viewBox="0 0 1160 640" font-family="'Segoe UI', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="640" viewBox="0 0 1160 640" font-family="'Microsoft YaHei', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Segoe UI', Arial, sans-serif">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
@@ -6,79 +6,79 @@
   </defs>
   <rect x="0.5" y="0.5" width="1159" height="639" rx="16" fill="#ffffff" stroke="#d0d7de"/>
 
-  <!-- ===== Row 1: upstream binaries ===== -->
-  <text x="36" y="42" font-size="13" font-weight="700" fill="#57606a" letter-spacing="0.6">UPSTREAM · OpenCode Desktop 2.7.0 for Windows x64 (MIT · anomalyco/opencode)</text>
+  <!-- ===== 第 1 行：上游二进制 ===== -->
+  <text x="36" y="42" font-size="13" font-weight="700" fill="#57606a" letter-spacing="0.6">上游 · OpenCode Desktop 2.7.0 Windows x64 官方版（MIT · anomalyco/opencode）</text>
 
   <g>
     <rect x="36" y="56" width="300" height="62" rx="10" fill="#f6f8fa" stroke="#afb8c1"/>
     <text x="52" y="82" font-size="15" font-weight="700" fill="#1f2328">opencode-desktop.exe</text>
-    <text x="52" y="102" font-size="12.5" fill="#57606a">Rune shell · launcher</text>
+    <text x="52" y="102" font-size="12.5" fill="#57606a">Rune 桌面壳 · 启动器</text>
   </g>
   <g>
     <rect x="352" y="56" width="360" height="62" rx="10" fill="#f6f8fa" stroke="#afb8c1"/>
     <text x="368" y="82" font-size="15" font-weight="700" fill="#1f2328">opencode-desktop.dll</text>
-    <text x="368" y="102" font-size="12.5" fill="#57606a">desktop UI shell · 174 MB</text>
+    <text x="368" y="102" font-size="12.5" fill="#57606a">桌面界面外壳 · 174 MB</text>
   </g>
   <g>
     <rect x="728" y="56" width="396" height="62" rx="10" fill="#f6f8fa" stroke="#afb8c1"/>
     <text x="744" y="82" font-size="15" font-weight="700" fill="#1f2328">opencode-cli.exe</text>
-    <text x="744" y="102" font-size="12.5" fill="#57606a">agent core + embedded Bun runtime · 276 MB</text>
+    <text x="744" y="102" font-size="12.5" fill="#57606a">Agent 核心 + 内置 Bun 运行时 · 276 MB</text>
   </g>
 
-  <!-- arrow row1 -> row2 -->
+  <!-- 箭头：第 1 行 -> 第 2 行 -->
   <line x1="580" y1="120" x2="580" y2="150" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
 
-  <!-- ===== Row 2: patch scripts ===== -->
+  <!-- ===== 第 2 行：补丁脚本 ===== -->
   <rect x="36" y="156" width="1088" height="72" rx="10" fill="#eef4fb" stroke="#9cb9d8"/>
-  <text x="54" y="184" font-size="15" font-weight="700" fill="#0a3069">port/scripts — static PE patches</text>
+  <text x="54" y="184" font-size="15" font-weight="700" fill="#0a3069">port/scripts —— 静态 PE 补丁</text>
   <text x="356" y="184" font-size="12.5" fill="#4a5563">peshim.py · w7patch.py · patch_delay.py · patch_bc.py</text>
-  <text x="54" y="208" font-size="12.5" fill="#4a5563">Rewrites Windows 8+/10-only imports and delay-load descriptors → win7compat.dll; patches 2.7.0-specific RVAs. The upstream binaries are never recompiled.</text>
+  <text x="54" y="208" font-size="12.5" fill="#4a5563">把仅 Win8+/Win10+ 才有的导入和延迟导入描述符全部重定向到 win7compat.dll，并修补 2.7.0 专用 RVA；不重新编译上游二进制。</text>
 
   <line x1="580" y1="230" x2="580" y2="262" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
 
-  <!-- ===== Row 3: shim ===== -->
+  <!-- ===== 第 3 行：兼容层 ===== -->
   <rect x="36" y="268" width="1088" height="248" rx="12" fill="#f0f8ff" stroke="#5a9bd8" stroke-width="1.6"/>
-  <text x="56" y="298" font-size="17" font-weight="700" fill="#0a3069">win7compat.dll — the Windows 7 compatibility shim</text>
-  <text x="538" y="298" font-size="12.5" fill="#4a5563">C · freestanding (no CRT) · built with Zig 0.13 → x86_64-windows-gnu · 37 KB</text>
+  <text x="56" y="298" font-size="17" font-weight="700" fill="#0a3069">win7compat.dll —— Windows 7 兼容层</text>
+  <text x="538" y="298" font-size="12.5" fill="#4a5563">C 语言 · 无 CRT · Zig 0.13 编译 → x86_64-windows-gnu · 37 KB</text>
 
-  <!-- card A -->
+  <!-- 卡片 A -->
   <rect x="54" y="316" width="330" height="182" rx="9" fill="#ffffff" stroke="#b8d3ee"/>
-  <text x="70" y="340" font-size="13.5" font-weight="700" fill="#0a3069">API exports (105)</text>
-  <text x="70" y="364" font-size="12.5" fill="#1f2328">• ProcessPrng (xoshiro256**)</text>
+  <text x="70" y="340" font-size="13.5" font-weight="700" fill="#0a3069">导出 API（105 个）</text>
+  <text x="70" y="364" font-size="12.5" fill="#1f2328">• ProcessPrng（xoshiro256**）</text>
   <text x="70" y="385" font-size="12.5" fill="#1f2328">• WaitOnAddress / WakeByAddress*</text>
-  <text x="70" y="406" font-size="12.5" fill="#1f2328">• CreatePseudoConsole &amp; friends</text>
+  <text x="70" y="406" font-size="12.5" fill="#1f2328">• CreatePseudoConsole 及相关</text>
   <text x="70" y="427" font-size="12.5" fill="#1f2328">• DPI · WinRT · COM · UIA · TaskDialog</text>
-  <text x="70" y="448" font-size="12.5" fill="#1f2328">• ws2_32 forwards + GetHostNameW</text>
-  <text x="70" y="469" font-size="12.5" fill="#1f2328">• PathCch* · Power · bcryptprimitives</text>
-  <text x="70" y="488" font-size="11.5" fill="#6e7781">…everything the 2.7.0 binaries import</text>
+  <text x="70" y="448" font-size="12.5" fill="#1f2328">• ws2_32 转发 + GetHostNameW</text>
+  <text x="70" y="469" font-size="12.5" fill="#1f2328">• PathCch* · 电源 · bcryptprimitives</text>
+  <text x="70" y="488" font-size="11.5" fill="#6e7781">……2.7.0 二进制导入的一切</text>
 
-  <!-- card B -->
+  <!-- 卡片 B -->
   <rect x="398" y="316" width="362" height="182" rx="9" fill="#ffffff" stroke="#b8d3ee"/>
-  <text x="414" y="340" font-size="13.5" font-weight="700" fill="#0a3069">Runtime hooks (inline / IAT)</text>
+  <text x="414" y="340" font-size="13.5" font-weight="700" fill="#0a3069">运行时挂钩（内联 / IAT）</text>
   <text x="414" y="364" font-size="12.5" fill="#1f2328">• NtDeviceIoControlFile</text>
-  <text x="414" y="382" font-size="11.5" fill="#57606a">   immediate completion for AFD_POLL</text>
+  <text x="414" y="382" font-size="11.5" fill="#57606a">   AFD_POLL 立即完成</text>
   <text x="414" y="405" font-size="12.5" fill="#1f2328">• ws2_32!WSARecv</text>
-  <text x="414" y="423" font-size="11.5" fill="#57606a">   strips MSG_PUSH_IMMEDIATE (0x20)</text>
+  <text x="414" y="423" font-size="11.5" fill="#57606a">   去掉 MSG_PUSH_IMMEDIATE（0x20）</text>
   <text x="414" y="446" font-size="12.5" fill="#1f2328">• kernel32!CreateProcessW</text>
-  <text x="414" y="464" font-size="11.5" fill="#57606a">   auto-copies win7compat.dll before launch</text>
-  <text x="414" y="485" font-size="11.5" fill="#57606a">• IAT hooks for CreateProcessW / CopyFileExW</text>
+  <text x="414" y="464" font-size="11.5" fill="#57606a">   启动前自动把 win7compat.dll 复制到 CLI 旁</text>
+  <text x="414" y="485" font-size="11.5" fill="#57606a">• CreateProcessW / CopyFileExW 的 IAT 挂钩</text>
 
-  <!-- card C -->
+  <!-- 卡片 C -->
   <rect x="774" y="316" width="332" height="182" rx="9" fill="#ffffff" stroke="#b8d3ee"/>
-  <text x="790" y="340" font-size="13.5" font-weight="700" fill="#0a3069">Auto-stage on first run</text>
-  <text x="790" y="364" font-size="12.5" fill="#1f2328">1. Rune shell copies the CLI into</text>
+  <text x="790" y="340" font-size="13.5" font-weight="700" fill="#0a3069">首次运行自动暂存</text>
+  <text x="790" y="364" font-size="12.5" fill="#1f2328">1. Rune 壳把 CLI 复制到</text>
   <text x="790" y="382" font-size="11.5" fill="#57606a">   %APPDATA%\rune-opencode.stable\cli\</text>
   <text x="790" y="399" font-size="11.5" fill="#57606a">   2.7.0-x64-&lt;hash&gt;\</text>
-  <text x="790" y="422" font-size="12.5" fill="#1f2328">2. Hook drops win7compat.dll beside it</text>
-  <text x="790" y="445" font-size="12.5" fill="#1f2328">3. CLI runs serve --service on</text>
-  <text x="790" y="463" font-size="11.5" fill="#57606a">   127.0.0.1:28894 → desktop UI connects</text>
-  <text x="790" y="485" font-size="11.5" fill="#6e7781">No admin rights · no manual copying</text>
+  <text x="790" y="422" font-size="12.5" fill="#1f2328">2. 挂钩把 win7compat.dll 放到旁边</text>
+  <text x="790" y="445" font-size="12.5" fill="#1f2328">3. CLI 以 serve --service 运行在</text>
+  <text x="790" y="463" font-size="11.5" fill="#57606a">   127.0.0.1:28894 → 桌面界面连接</text>
+  <text x="790" y="485" font-size="11.5" fill="#6e7781">无需管理员权限 · 无需手工复制</text>
 
-  <!-- arrow row3 -> row4 -->
+  <!-- 箭头：第 3 行 -> 第 4 行 -->
   <line x1="580" y1="516" x2="580" y2="548" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
 
-  <!-- ===== Row 4: Win7 stack ===== -->
+  <!-- ===== 第 4 行：Win7 运行栈 ===== -->
   <rect x="36" y="554" width="1088" height="56" rx="10" fill="#f6f8fa" stroke="#afb8c1"/>
   <text x="580" y="578" font-size="14" font-weight="700" fill="#1f2328" text-anchor="middle">Windows 7 SP1 x64</text>
-  <text x="580" y="598" font-size="12.5" fill="#57606a" text-anchor="middle">KB4490628 + KB4474419 (SHA-2 code signing)  ·  KB3118401 / KB2999226 (UCRT)  ·  .NET Framework 4.8</text>
+  <text x="580" y="598" font-size="12.5" fill="#57606a" text-anchor="middle">KB4490628 + KB4474419（SHA-2 代码签名） · KB3118401 / KB2999226（UCRT） · .NET Framework 4.8</text>
 </svg>

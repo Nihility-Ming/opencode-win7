@@ -4,11 +4,11 @@
 
 # OpenCode 2.7.0 · Port para Windows 7 SP1 x64
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
+[English](README.en.md) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · **Español** · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
 
 [![Release](https://img.shields.io/github/v/release/Nihility-Ming/opencode-win7?style=flat-square&label=release)](https://github.com/Nihility-Ming/opencode-win7/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)](#descarga-e-instalación)
+[![Platform](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)](#-descarga-e-instalación)
 [![Upstream](https://img.shields.io/badge/upstream-OpenCode%202.7.0-24292F?style=flat-square&logo=github)](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)
 [![CI](https://img.shields.io/github/actions/workflow/status/Nihility-Ming/opencode-win7/ci.yml?style=flat-square&label=CI)](https://github.com/Nihility-Ming/opencode-win7/actions)
 
@@ -105,17 +105,17 @@ python port/scripts/build.py             # parchear -> build/opencode-win7
 python port/scripts/package_release.py   # -> dist/OpenCode-2.7.0-Win7-x64.zip + sumas de control
 ```
 
-Guía detallada: [docs/BUILD.md](docs/BUILD.md) ([中文](docs/BUILD.zh-CN.md)); código de la herramienta de requisitos: `port/runtime-checker/` (`build.cmd`).
+Guía detallada: [docs/BUILD.md](docs/BUILD.md) ([English](docs/BUILD.en.md)); código de la herramienta de requisitos: `port/runtime-checker/` (`build.cmd`).
 
 ## 📁 Estructura del repositorio
 
 ```text
 .
-├─ README.md · README.<lang>.md     traducciones del README (10 idiomas)
+├─ README.md（中文）· README.en.md · README.<lang>.md   traducciones del README (10 idiomas)
 ├─ README-Win7.md                   notas de portado detalladas (chino)
 ├─ LICENSE · NOTICE.md · CHANGELOG.md · CONTRIBUTING.md
 ├─ docs/
-│  ├─ BUILD.md · BUILD.zh-CN.md     guía de compilación
+│  ├─ BUILD.md · BUILD.en.md        guía de compilación
 │  └─ assets/                       banner, capturas, architecture.svg, workflow.svg
 ├─ port/
 │  ├─ shim/                         win7compat.c · w7crt.c · rename_exports.py

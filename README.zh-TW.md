@@ -4,11 +4,11 @@
 
 # OpenCode 2.7.0 · Windows 7 SP1 x64 移植版
 
-[English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
+[English](README.en.md) · [简体中文](README.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [Русский](README.ru.md)
 
 [![Release](https://img.shields.io/github/v/release/Nihility-Ming/opencode-win7?style=flat-square&label=release)](https://github.com/Nihility-Ming/opencode-win7/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)](#下載與安裝)
+[![Platform](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)](#-下載與安裝)
 [![Upstream](https://img.shields.io/badge/upstream-OpenCode%202.7.0-24292F?style=flat-square&logo=github)](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)
 [![CI](https://img.shields.io/github/actions/workflow/status/Nihility-Ming/opencode-win7/ci.yml?style=flat-square&label=CI)](https://github.com/Nihility-Ming/opencode-win7/actions)
 
@@ -105,17 +105,17 @@ python port/scripts/build.py             # 套用修補 -> build/opencode-win7
 python port/scripts/package_release.py   # -> dist/OpenCode-2.7.0-Win7-x64.zip 及校驗檔
 ```
 
-詳細步驟見 [docs/BUILD.zh-CN.md](docs/BUILD.zh-CN.md)（[English](docs/BUILD.md)）；執行期檢測工具原始碼在 `port/runtime-checker/`（`build.cmd`）。
+詳細步驟見 [docs/BUILD.md](docs/BUILD.md)（[English](docs/BUILD.en.md)）；執行期檢測工具原始碼在 `port/runtime-checker/`（`build.cmd`）。
 
 ## 📁 倉庫結構
 
 ```text
 .
-├─ README.md · README.<lang>.md     多語言 README（共 10 種語言）
+├─ README.md（中文）· README.en.md · README.<lang>.md   多語言 README（共 10 種語言）
 ├─ README-Win7.md                   詳細移植筆記（中文）
 ├─ LICENSE · NOTICE.md · CHANGELOG.md · CONTRIBUTING.md
 ├─ docs/
-│  ├─ BUILD.md · BUILD.zh-CN.md     從原始碼建置指南
+│  ├─ BUILD.md · BUILD.en.md        從原始碼建置指南
 │  └─ assets/                       banner、截圖、architecture.svg、workflow.svg
 ├─ port/
 │  ├─ shim/                         win7compat.c · w7crt.c · rename_exports.py

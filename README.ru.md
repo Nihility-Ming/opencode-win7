@@ -4,11 +4,11 @@
 
 # OpenCode 2.7.0 · Порт для Windows 7 SP1 x64
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · **Русский**
+[English](README.en.md) · [简体中文](README.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · **Русский**
 
 [![Release](https://img.shields.io/github/v/release/Nihility-Ming/opencode-win7?style=flat-square&label=release)](https://github.com/Nihility-Ming/opencode-win7/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)](#загрузка-и-установка)
+[![Platform](https://img.shields.io/badge/platform-Windows%207%20SP1%20x64-0078D6?style=flat-square&logo=windows&logoColor=white)](#-загрузка-и-установка)
 [![Upstream](https://img.shields.io/badge/upstream-OpenCode%202.7.0-24292F?style=flat-square&logo=github)](https://github.com/anomalyco/opencode/releases/tag/v2.7.0)
 [![CI](https://img.shields.io/github/actions/workflow/status/Nihility-Ming/opencode-win7/ci.yml?style=flat-square&label=CI)](https://github.com/Nihility-Ming/opencode-win7/actions)
 
@@ -105,17 +105,17 @@ python port/scripts/build.py             # применить патчи -> buil
 python port/scripts/package_release.py   # -> dist/OpenCode-2.7.0-Win7-x64.zip + контрольные суммы
 ```
 
-Подробное руководство: [docs/BUILD.md](docs/BUILD.md) ([中文](docs/BUILD.zh-CN.md)); исходник утилиты проверки компонентов: `port/runtime-checker/` (`build.cmd`).
+Подробное руководство: [docs/BUILD.md](docs/BUILD.md) ([English](docs/BUILD.en.md)); исходник утилиты проверки компонентов: `port/runtime-checker/` (`build.cmd`).
 
 ## 📁 Структура репозитория
 
 ```text
 .
-├─ README.md · README.<lang>.md     переводы README (10 языков)
+├─ README.md（中文）· README.en.md · README.<lang>.md   переводы README (10 языков)
 ├─ README-Win7.md                   подробные заметки о портировании (китайский)
 ├─ LICENSE · NOTICE.md · CHANGELOG.md · CONTRIBUTING.md
 ├─ docs/
-│  ├─ BUILD.md · BUILD.zh-CN.md     руководство по сборке
+│  ├─ BUILD.md · BUILD.en.md        руководство по сборке
 │  └─ assets/                       баннер, скриншоты, architecture.svg, workflow.svg
 ├─ port/
 │  ├─ shim/                         win7compat.c · w7crt.c · rename_exports.py
