@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="270" viewBox="0 0 1160 270" font-family="'Segoe UI', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a9bd8"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1159" height="269" rx="16" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="36" y="42" font-size="13" font-weight="700" fill="#57606a" letter-spacing="0.6">FIRST RUN ON WINDOWS 7 SP1 x64 · what happens after you double-click opencode-desktop.exe</text>
+
+  <!-- step 1 -->
+  <rect x="36" y="68" width="188" height="150" rx="12" fill="#f0f8ff" stroke="#5a9bd8"/>
+  <circle cx="62" cy="96" r="15" fill="#0a3069"/>
+  <text x="62" y="101" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="88" y="101" font-size="13.5" font-weight="700" fill="#0a3069">Launch</text>
+  <text x="52" y="132" font-size="12" fill="#1f2328">Double-click</text>
+  <text x="52" y="150" font-size="12" fill="#1f2328">opencode-desktop.exe</text>
+  <text x="52" y="178" font-size="11.5" fill="#57606a">Loads win7compat.dll,</text>
+  <text x="52" y="195" font-size="11.5" fill="#57606a">installs its inline hooks</text>
+
+  <line x1="224" y1="143" x2="252" y2="143" stroke="#5a9bd8" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- step 2 -->
+  <rect x="258" y="68" width="196" height="150" rx="12" fill="#f0f8ff" stroke="#5a9bd8"/>
+  <circle cx="284" cy="96" r="15" fill="#0a3069"/>
+  <text x="284" y="101" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="310" y="101" font-size="13.5" font-weight="700" fill="#0a3069">Stage</text>
+  <text x="274" y="132" font-size="12" fill="#1f2328">Rune shell copies the</text>
+  <text x="274" y="150" font-size="12" fill="#1f2328">CLI into %APPDATA%\</text>
+  <text x="274" y="168" font-size="12" fill="#1f2328">rune-opencode.stable\cli\</text>
+  <text x="274" y="190" font-size="11.5" fill="#57606a">…\2.7.0-x64-&lt;hash&gt;\</text>
+
+  <line x1="454" y1="143" x2="482" y2="143" stroke="#5a9bd8" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- step 3 -->
+  <rect x="488" y="68" width="196" height="150" rx="12" fill="#f0f8ff" stroke="#5a9bd8"/>
+  <circle cx="514" cy="96" r="15" fill="#0a3069"/>
+  <text x="514" y="101" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="540" y="101" font-size="13.5" font-weight="700" fill="#0a3069">Auto-copy</text>
+  <text x="504" y="132" font-size="12" fill="#1f2328">CreateProcessW hook</text>
+  <text x="504" y="150" font-size="12" fill="#1f2328">drops win7compat.dll next</text>
+  <text x="504" y="168" font-size="12" fill="#1f2328">to the staged CLI</text>
+  <text x="504" y="190" font-size="11.5" fill="#57606a">(also repairs stale copies)</text>
+
+  <line x1="684" y1="143" x2="712" y2="143" stroke="#5a9bd8" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- step 4 -->
+  <rect x="718" y="68" width="196" height="150" rx="12" fill="#f0f8ff" stroke="#5a9bd8"/>
+  <circle cx="744" cy="96" r="15" fill="#0a3069"/>
+  <text x="744" y="101" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="770" y="101" font-size="13.5" font-weight="700" fill="#0a3069">Start service</text>
+  <text x="734" y="132" font-size="12" fill="#1f2328">opencode-cli serve</text>
+  <text x="734" y="150" font-size="12" fill="#1f2328">--service listens on</text>
+  <text x="734" y="168" font-size="12" fill="#1f2328">127.0.0.1:28894</text>
+  <text x="734" y="190" font-size="11.5" fill="#57606a">shim fixes Bun networking</text>
+
+  <line x1="914" y1="143" x2="942" y2="143" stroke="#5a9bd8" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- step 5 -->
+  <rect x="948" y="68" width="176" height="150" rx="12" fill="#e8f7ee" stroke="#4cb782"/>
+  <circle cx="974" cy="96" r="15" fill="#1a7f37"/>
+  <text x="974" y="101" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="1000" y="101" font-size="13.5" font-weight="700" fill="#1a7f37">Ready</text>
+  <text x="966" y="132" font-size="12" fill="#1f2328">Desktop UI connects,</text>
+  <text x="966" y="150" font-size="12" fill="#1f2328">models load, chat</text>
+  <text x="966" y="168" font-size="12" fill="#1f2328">works — on Windows 7</text>
+  <text x="966" y="190" font-size="11.5" fill="#57606a">Fresh profile: zero setup</text>
+
+  <text x="36" y="245" font-size="11.5" fill="#6e7781">Trailing "…\.exe - System Error: win7compat.dll not found" is avoided because the DLL is staged before the CLI process is created.</text>
+</svg>

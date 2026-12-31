@@ -1,0 +1,81 @@
+name: Bug report
+description: Report a problem running OpenCode 2.7.0 on Windows 7 SP1 x64
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please fill in as much as you can — Windows 7 issues are very
+        build/hardware dependent. 请尽量填写完整（Windows 7 的具体版本、是否虚拟机等）。
+  - type: input
+    id: winver
+    attributes:
+      label: Windows 7 edition & build
+      description: Run `winver` (e.g. Windows 7 Professional SP1, build 7601)
+      placeholder: "Windows 7 Ultimate SP1 x64, build 7601.24545"
+    validations:
+      required: true
+  - type: dropdown
+    id: env
+    attributes:
+      label: Environment
+      options:
+        - Physical machine
+        - VMware
+        - VirtualBox
+        - Hyper-V
+        - Other VM
+    validations:
+      required: true
+  - type: checkboxes
+    id: prereqs
+    attributes:
+      label: Installed runtime prerequisites
+      description: See README → Download & Install
+      options:
+        - label: KB4490628 (servicing stack)
+        - label: KB4474419 v3 (SHA-2 code signing)
+        - label: KB3118401 or KB2999226 (UCRT)
+        - label: .NET Framework 4.8
+  - type: dropdown
+    id: how
+    attributes:
+      label: How do you start the app?
+      options:
+        - Double-click opencode-desktop.exe
+        - Started opencode-cli.exe manually for testing
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead? Screenshots or the exact error dialog text help a lot.
+      placeholder: |
+        1. Extracted OpenCode-2.7.0-Win7-x64.zip to C:\OpenCode
+        2. Double-clicked opencode-desktop.exe
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Paste relevant logs: opencode-cli.exe serve --service --print-logs --log-level debug,
+        %USERPROFILE%\.local\state\opencode\service.json, or a debug shim log
+        (`python port/scripts/build_shim.py --debug-log` → C:\oc\w7shim.log).
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this is not a duplicate
+          required: true
+        - label: I tried deleting %APPDATA%\rune-opencode.stable\cli (fresh first run)
+        - label: This is not a general OpenCode bug (those go to anomalyco/opencode)

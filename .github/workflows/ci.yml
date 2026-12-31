@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-syntax:
+    name: Python syntax check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pefile
+        run: pip install pefile
+      - name: Compile all scripts
+        run: python -m py_compile port/scripts/*.py port/shim/rename_exports.py
+
+  shim:
+    name: Build win7compat.dll (Zig 0.13.0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pefile
+        run: pip install pefile
+      - name: Setup Zig
+        uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: 0.13.0
+      - name: Build the shim
+        run: python port/scripts/build_shim.py --out /tmp/win7compat.dll
+      - name: Verify exports
+        run: |
+          python - <<'PY'
+          import pefile
+          pe = pefile.PE("/tmp/win7compat.dll")
+          names = [e.name.decode() for e in pe.DIRECTORY_ENTRY_EXPORT.symbols if e.name]
+          print(len(names), "exports")
+          assert len(names) == 105, len(names)
+          for api in ("ProcessPrng", "WaitOnAddress", "WakeByAddressSingle",
+                      "CreatePseudoConsole", "GetHostNameW", "WSARecv"):
+              assert api in names, api
+          print("shim export check OK")
+          PY

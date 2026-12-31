@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Upstream OpenCode issues
+    url: https://github.com/anomalyco/opencode/issues
+    about: Bugs in OpenCode itself (not caused by the Windows 7 port) belong to the upstream project.
+  - name: Download the latest release
+    url: https://github.com/Nihility-Ming/opencode-win7/releases/latest
+    about: Grab OpenCode-2.7.0-Win7-x64.zip, Win7-Runtime-Pack.zip and SHA256SUMS.txt.
+  - name: Build guide
+    url: https://github.com/Nihility-Ming/opencode-win7/blob/main/docs/BUILD.md
+    about: How to rebuild the port from the official OpenCode 2.7.0 installer.

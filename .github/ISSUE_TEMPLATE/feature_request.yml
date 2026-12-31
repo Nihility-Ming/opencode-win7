@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an improvement or a new Windows 7 compatibility fix
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What is missing or could be better? (e.g. an API that fails on Windows 7, a doc improvement, a translation fix)
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution (optional)
+      description: Ideas, links, or notes about how you would implement it
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Port version / shim version
+      placeholder: "v2.7.0 (win7compat v5)"
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Scope
+      options:
+        - label: I understand this repo ports OpenCode 2.7.0 only and is not the upstream project
+          required: true

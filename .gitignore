@@ -1,0 +1,34 @@
+# ==== Build inputs / outputs (keep binaries & scratch out of git) ====
+/_work/
+/build/
+/dist/
+/release/
+/upstream/
+/原安装包/
+
+# ==== Compiled artifacts ====
+port/shim/*.dll
+port/shim/*.lib
+port/shim/*.pdb
+port/shim/*.o
+port/shim/*.obj
+port/shim/*.exp
+port/shim/*.log
+port/shim/*.map
+port/shim/tmp*
+port/runtime-checker/*.exe
+port/runtime-checker/*.res
+port/runtime-checker/*.obj
+
+# ==== Python ====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ==== Editors / OS ====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
